@@ -1,0 +1,107 @@
+/* style.css */
+*{
+  font-family: 'Poppins', Montserrat, Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-primary{
+  background-color: #6c5270 !important;
+}
+
+.progress{
+  background-color: rgba(255,255,255,0.15);
+}
+
+.progress-bar{
+  background-color: #a788ab;
+}
+
+.text-primary{
+  color:#a788ab !important;
+}
+
+.card{
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+img{
+  max-width: 160px;
+  width: 160px;
+  height: 160px;
+  background-color: white;
+  object-fit: cover;
+}
+
+.card-title{
+  color:#575756;
+}
+
+.mt-3{
+  color:#575756;
+}
+
+/* botón de descarga personalizado */
+.btn-download {
+  color: #6c5270;
+  border: 1px solid #6c5270;
+  background: transparent;
+  padding: .5rem 1rem;
+  border-radius: .375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .05s ease, opacity .15s ease;
+}
+
+/* hover */
+.btn-download:hover {
+  background-color: #6c5270;
+  color: #ffffff;
+}
+
+/* active (presionado) */
+.btn-download:active {
+  background-color: #a788ab;
+  color: #ffffff;
+  transform: translateY(1px);
+}
+
+/* disabled */
+.btn-download[disabled] {
+  background: #f3ecf6;
+  border-color: #e7dfe8;
+  color: #b89fb8;
+  cursor: not-allowed;
+  opacity: .9;
+}
+
+/* estado loading: oculta etiqueta y muestra spinner */
+.btn-download .label { display: inline-block; }
+.btn-download .spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(0,0,0,0.12);
+  border-top-color: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  display: none;
+  animation: spin .8s linear infinite;
+}
+.btn-download.loading {
+  pointer-events: none;
+}
+.btn-download.loading .label { visibility: hidden; width: 0; height: 0; }
+.btn-download.loading .spinner { display: inline-block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ajustes para impresión/PDF: evita que Bootstrap colapse alturas en canvas */
+#pdf-content { width: 100%; max-width: 1024px; }
+.row { display: flex; flex-wrap: wrap; }
